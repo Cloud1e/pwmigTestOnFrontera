@@ -62,10 +62,8 @@ commands = [
 # commands = ["sh /test/init.sh"]
 print("MONGO_URI: ", MONGO_URI)
 dbclient = DBClient(MONGO_URI)
-dbclient['pwmigtest'].drop_collection('GCLfielddata')
-dbclient['pwmigtest'].drop_collection('VelocityModel_1d')
-dbclient['pwmigtest'].drop_collection('wf_Seismogram')
-
+dbclient.drop_database('pwmigtest')
+print("Database pwmigtest has been dropped.")
 db = Database(dbclient,'pwmigtest')
 for doc in db.GCLfielddata.find({}):
     print(json_util.dumps(doc,indent=2))

@@ -17,11 +17,11 @@ def main():
     # MONGO_URI = "mongodb://localhost:27017"
 
     dbclient = DBClient(MONGO_URI)
-    db = Database(dbclient,'pwmigtest')
-    n=db.wf_Seismogram.count_documents({})
-    print('In the beginning, wf_Seismogram collection size=',n)
+    # db = Database(dbclient,'pwmigtest')
+    # n=db.wf_Seismogram.count_documents({})
+    # print('In the beginning, wf_Seismogram collection size=',n)
     # show all databases
-    # dbclient['pwmigtest'].list_collection_names()
+    dbclient['pwmigtest'].list_collection_names()
     # dbclient['pwmigtest'].drop_collection('GCLfielddata')
     # dbclient['pwmigtest'].drop_collection('VelocityModel_1d')
 

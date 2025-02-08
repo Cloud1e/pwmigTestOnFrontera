@@ -82,6 +82,7 @@ echo $WORKER_LIST
 # start worker container in each worker node
 APPTAINERENV_MSPASS_WORK_DIR=$WORK_DIR \
 APPTAINERENV_MSPASS_SCHEDULER_ADDRESS=$NODE_HOSTNAME \
+APPTAINERENV_MSPASS_WORKER_ARG="—nworkers 56 —nthreads=1" \
 APPTAINERENV_MSPASS_ROLE=worker \
 mpiexec.hydra -n $((SLURM_NNODES-1)) -ppn 1 -hosts $WORKER_LIST $APP_COM &
 
@@ -182,7 +183,7 @@ else
         python pwmig_testsuite_dataprep.py -cs $NODE_HOSTNAME
         python pwstack.py -cs $NODE_HOSTNAME
         python pwmig.py -cs $NODE_HOSTNAME
-        python convert_gcl_to_vtk.py -cs $NODE_HOSTNAME
+        # python convert_gcl_to_vtk.py -cs $NODE_HOSTNAME
     "
         # APPTAINERENV_MSPASS_ROLE=frontend $APP_COM 
     else

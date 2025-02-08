@@ -1,0 +1,954 @@
+/scratch1/10208/chenboyin/containers
+Fri Jan 31 21:39:12 CST 2025
+primary node c132-131
+got login node port 23132
+Created reverse ports on Frontera logins
+c132-203,c135-161,c161-002,c161-003,c182-063
+Using Single node MongoDB
+{"t":{"$date":"2025-02-01T03:39:23.455Z"},"s":"I",  "c":"CONTROL",  "id":20697,   "ctx":"-","msg":"Renamed existing log file","attr":{"oldLogPath":"/scratch1/10208/chenboyin/pwmig_work/logs/mongo_log","newLogPath":"/scratch1/10208/chenboyin/pwmig_work/logs/mongo_log.2025-02-01T03-39-23"}}
+start running test.py
+MONGO_URI in test.py:  c132-131
+0      0.0875857
+1      0.0879027
+2      0.088227
+3      0.0885563
+4      0.088893
+5      0.0892354
+6      0.0895858
+7      0.0899277
+8      0.0902536
+9      0.0906682
+10      0.0912178
+11      0.0917741
+12      0.0923372
+13      0.0983632
+14      0.0991827
+15      0.100016
+16      0.100863
+17      0.101725
+18      0.102602
+19      0.103494
+20      0.104402
+21      0.105325
+22      0.106265
+23      0.111191
+24      0.112331
+25      0.113494
+26      0.114682
+27      0.115895
+28      0.117134
+29      0.118399
+30      0.119692
+31      0.120887
+32      0.12191
+33      0.122951
+34      0.12401
+35      0.12426
+36      0.124305
+37      0.124351
+38      0.153846
+39      0.172414
+0      0.15716
+1      0.157592
+2      0.158034
+3      0.158484
+4      0.158945
+5      0.159412
+6      0.159891
+7      0.160353
+8      0.160784
+9      0.161667
+10      0.163248
+11      0.164914
+12      0.166697
+13      0.178929
+14      0.180642
+15      0.182389
+16      0.184169
+17      0.185984
+18      0.187836
+19      0.189725
+20      0.191652
+21      0.193618
+22      0.195626
+23      0.206075
+24      0.207939
+25      0.209837
+26      0.21177
+27      0.213739
+28      0.215745
+29      0.21778
+30      0.219838
+31      0.221435
+32      0.22168
+33      0.221926
+34      0.222173
+35      0.222455
+36      0.222746
+37      0.223039
+38      0.25974
+39      0.289017
+MONGO_URI:  c132-131
+Database pwmigtest has been dropped.
+Testing read_1d_model_file
+
+Changed directory to: /test/pf
+/test/pf
+
+ObjectID of MongoDB doc contents saved for 2d grid
+679d97ad6933400975b5fb2d
+ObjectID of doc contents saved for 2d grid
+679d97ad6933400975b5fb2e
+
+ObjectID of MongoDB doc contents saved for 2d grid
+679d97af321d4973c0f06f59
+ObjectID of doc contents saved for 2d grid
+679d97af321d4973c0f06f5a
+
+ObjectID of doc contents saved for 2d grid
+679d97b1906fb1f208402968
+Document contents saved for GCLscalarfield3d object holding this model
+{
+  "_id": {
+    "$oid": "679d97b1906fb1f208402968"
+  },
+  "field_data_file": "ak135_P",
+  "datatype": "u8",
+  "field_data_file_extension": "dat",
+  "grid_data_file": "ak135_P",
+  "n3": 40,
+  "origin_radius": 5393.778216927553,
+  "x1high": 1389.4175526199042,
+  "n1": 60,
+  "name": "ak135_P",
+  "field_data_foff": 4032000,
+  "azimuth_y": -14.999999999999744,
+  "x2low": -1527.2138636653722,
+  "k0": 0,
+  "dx3_nom": 25.0,
+  "origin_longitude": -117.44969999999802,
+  "x2high": 941.6036239953879,
+  "grid_data_foff": 0,
+  "x1low": -733.6697543208692,
+  "n2": 70,
+  "x3low": -301.0485154644667,
+  "dfile": "ak135_P",
+  "j0": 43,
+  "grid_data_file_extension": "dat",
+  "dir": "/test/pf/GCLgrids",
+  "object_type": "pwmig::gclgrid::GCLscalarfield3d",
+  "byte_order": "little_endian",
+  "i0": 20,
+  "dx2_nom": 35.0,
+  "origin_latitude": 41.422999999999305,
+  "x3high": 1010.0164008909555,
+  "dx1_nom": 35.0
+}
+
+ObjectID of doc contents saved for 2d grid
+679d97b3f9f0f16079e8fd21
+Document contents saved for GCLscalarfield3d object holding this model
+{
+  "_id": {
+    "$oid": "679d97b3f9f0f16079e8fd21"
+  },
+  "x3low": -301.0485154644667,
+  "i0": 20,
+  "origin_longitude": -117.44969999999802,
+  "n2": 70,
+  "x2low": -1527.2138636653722,
+  "azimuth_y": -14.999999999999744,
+  "dx3_nom": 25.0,
+  "n1": 60,
+  "dx2_nom": 35.0,
+  "name": "ak135_S",
+  "datatype": "u8",
+  "grid_data_file": "ak135_S",
+  "grid_data_foff": 0,
+  "byte_order": "little_endian",
+  "origin_radius": 5393.778216927553,
+  "field_data_file": "ak135_S",
+  "grid_data_file_extension": "dat",
+  "x1high": 1389.4175526199042,
+  "x3high": 1010.0164008909555,
+  "origin_latitude": 41.422999999999305,
+  "dx1_nom": 35.0,
+  "field_data_foff": 4032000,
+  "j0": 43,
+  "dfile": "ak135_S",
+  "object_type": "pwmig::gclgrid::GCLscalarfield3d",
+  "k0": 0,
+  "x1low": -733.6697543208692,
+  "field_data_file_extension": "dat",
+  "x2high": 941.6036239953879,
+  "dir": "/test/pf/GCLgrids",
+  "n3": 40
+}
+
+Changed directory to: /test
+ak135P Pvelocity
+ak135S Svelocity
+number of documents with name ak135_P= 1
+Detailed contents:
+{
+  "_id": {
+    "$oid": "679d97b1906fb1f208402968"
+  },
+  "field_data_file": "ak135_P",
+  "datatype": "u8",
+  "field_data_file_extension": "dat",
+  "grid_data_file": "ak135_P",
+  "n3": 40,
+  "origin_radius": 5393.778216927553,
+  "x1high": 1389.4175526199042,
+  "n1": 60,
+  "name": "ak135_P",
+  "field_data_foff": 4032000,
+  "azimuth_y": -14.999999999999744,
+  "x2low": -1527.2138636653722,
+  "k0": 0,
+  "dx3_nom": 25.0,
+  "origin_longitude": -117.44969999999802,
+  "x2high": 941.6036239953879,
+  "grid_data_foff": 0,
+  "x1low": -733.6697543208692,
+  "n2": 70,
+  "x3low": -301.0485154644667,
+  "dfile": "ak135_P",
+  "j0": 43,
+  "grid_data_file_extension": "dat",
+  "dir": "/test/pf/GCLgrids",
+  "object_type": "pwmig::gclgrid::GCLscalarfield3d",
+  "byte_order": "little_endian",
+  "i0": 20,
+  "dx2_nom": 35.0,
+  "origin_latitude": 41.422999999999305,
+  "x3high": 1010.0164008909555,
+  "dx1_nom": 35.0
+}
+number of documents with name ak135_S= 1
+Detailed contents:
+{
+  "_id": {
+    "$oid": "679d97b3f9f0f16079e8fd21"
+  },
+  "x3low": -301.0485154644667,
+  "i0": 20,
+  "origin_longitude": -117.44969999999802,
+  "n2": 70,
+  "x2low": -1527.2138636653722,
+  "azimuth_y": -14.999999999999744,
+  "dx3_nom": 25.0,
+  "n1": 60,
+  "dx2_nom": 35.0,
+  "name": "ak135_S",
+  "datatype": "u8",
+  "grid_data_file": "ak135_S",
+  "grid_data_foff": 0,
+  "byte_order": "little_endian",
+  "origin_radius": 5393.778216927553,
+  "field_data_file": "ak135_S",
+  "grid_data_file_extension": "dat",
+  "x1high": 1389.4175526199042,
+  "x3high": 1010.0164008909555,
+  "origin_latitude": 41.422999999999305,
+  "dx1_nom": 35.0,
+  "field_data_foff": 4032000,
+  "j0": 43,
+  "dfile": "ak135_S",
+  "object_type": "pwmig::gclgrid::GCLscalarfield3d",
+  "k0": 0,
+  "x1low": -733.6697543208692,
+  "field_data_file_extension": "dat",
+  "x2high": 941.6036239953879,
+  "dir": "/test/pf/GCLgrids",
+  "n3": 40
+}
+size of dataframe created from wfprocess= 651
+Size of join with evlink= 651
+Size of join with sclink= 651
+Size of join with event= 651
+Size of join with site= 651
+event-origin join size (should be 1 here)= 1
+   evid evname  prefor auth  ...  algorithm  auth_origin  commid_origin  lddate_origin
+0    22      -      22    -  ...          -            -             -1   1.245429e+09
+
+[1 rows x 31 columns]
+Size of join with assoc= 651
+size of final dataframe= 651
+wf_Seismogram collection size= 651
+First document in collection
+{
+  "_id": {
+    "$oid": "679d97be9f4232f651b52b1d"
+  },
+  "evid": 22,
+  "event_lat": -9.8149,
+  "storage_mode": "file",
+  "event_lon": -75.6185,
+  "event_depth": 154.7467,
+  "event_time": 1577912400.0,
+  "orid": 22,
+  "sta": "109C",
+  "phase": "P",
+  "assoc_delta": 1.83,
+  "assoc_seaz": 0.46,
+  "assoc_esaz": 6.24,
+  "iphase": "P",
+  "pwfid": 3102,
+  "starttime": 1577912967.53105,
+  "endtime": 1577913102.63105,
+  "time_standard": "UTC",
+  "dir": "simdata",
+  "dfile": "simdata_22",
+  "foff": 0,
+  "npts": 2703,
+  "dtype": "c3",
+  "samprate": 20.0,
+  "site_lat": 32.8889,
+  "site_lon": -117.1051,
+  "site_elev": 0.15,
+  "Ptime": 1577912977.58105,
+  "delta": 0.05
+}
+679d97be9f4232f651b52da8
+updated  651  documents with source_id
+example
+{
+  "_id": {
+    "$oid": "679d97be9f4232f651b52b1d"
+  },
+  "evid": 22,
+  "event_lat": -9.8149,
+  "storage_mode": "file",
+  "event_lon": -75.6185,
+  "event_depth": 154.7467,
+  "event_time": 1577912400.0,
+  "orid": 22,
+  "sta": "109C",
+  "phase": "P",
+  "assoc_delta": 1.83,
+  "assoc_seaz": 0.46,
+  "assoc_esaz": 6.24,
+  "iphase": "P",
+  "pwfid": 3102,
+  "starttime": 1577912967.53105,
+  "endtime": 1577913102.63105,
+  "time_standard": "UTC",
+  "dir": "simdata",
+  "dfile": "simdata_22",
+  "foff": 0,
+  "npts": 2703,
+  "dtype": "c3",
+  "samprate": 20.0,
+  "site_lat": 32.8889,
+  "site_lon": -117.1051,
+  "site_elev": 0.15,
+  "Ptime": 1577912977.58105,
+  "delta": 0.05,
+  "source_id": {
+    "$oid": "679d97be9f4232f651b52da8"
+  }
+}
+number of documents now in site= 651
+109C 679d97be9f4232f651b52da8 679d97bf9f4232f651b52da9
+112A 679d97be9f4232f651b52da8 679d97bf9f4232f651b52daa
+113A 679d97be9f4232f651b52da8 679d97bf9f4232f651b52dab
+114A 679d97be9f4232f651b52da8 679d97bf9f4232f651b52dac
+115A 679d97be9f4232f651b52da8 679d97bf9f4232f651b52dad
+116A 679d97be9f4232f651b52da8 679d97bf9f4232f651b52dae
+117A 679d97be9f4232f651b52da8 679d97bf9f4232f651b52daf
+118A 679d97be9f4232f651b52da8 679d97bf9f4232f651b52db0
+119A 679d97be9f4232f651b52da8 679d97bf9f4232f651b52db1
+120A 679d97be9f4232f651b52da8 679d97bf9f4232f651b52db2
+{
+  "_id": {
+    "$oid": "679d97cf9f4232f651b53035"
+  },
+  "n2": 70,
+  "dir": "/test/pf/GCLgrids",
+  "n1": 60,
+  "dx2_nom": 35.0,
+  "origin_longitude": -117.44969999999604,
+  "grid_data_file": "ak135_dUP_679d97cf9f4232f651b53034",
+  "x3high": 1010.0164008909555,
+  "byte_order": "little_endian",
+  "name": "ak135_dUP",
+  "field_data_file": "ak135_dUP_679d97cf9f4232f651b53034",
+  "grid_data_foff": 0,
+  "field_data_file_extension": "dat",
+  "object_type": "pwmig::gclgrid::GCLscalarfield3d",
+  "origin_latitude": 41.4229999999986,
+  "azimuth_y": -14.99999999999949,
+  "field_data_foff": 4032000,
+  "x1low": -733.6697543208692,
+  "x2high": 941.6036239953879,
+  "j0": 43,
+  "grid_data_file_extension": "dat",
+  "dx3_nom": 25.0,
+  "dfile": "ak135_dUP_679d97cf9f4232f651b53034",
+  "i0": 20,
+  "k0": 0,
+  "n3": 40,
+  "x2low": -1527.2138636653722,
+  "x3low": -301.0485154644667,
+  "origin_radius": 5393.778216927553,
+  "datatype": "u8",
+  "dx1_nom": 35.0,
+  "x1high": 1389.4175526199042
+}
+{
+  "_id": {
+    "$oid": "679d97cf9f4232f651b53037"
+  },
+  "n2": 70,
+  "dir": "/test/pf/GCLgrids",
+  "n1": 60,
+  "dx2_nom": 35.0,
+  "origin_longitude": -117.44969999999604,
+  "grid_data_file": "ak135_dUS_679d97cf9f4232f651b53036",
+  "x3high": 1010.0164008909555,
+  "byte_order": "little_endian",
+  "name": "ak135_dUS",
+  "field_data_file": "ak135_dUS_679d97cf9f4232f651b53036",
+  "grid_data_foff": 0,
+  "field_data_file_extension": "dat",
+  "object_type": "pwmig::gclgrid::GCLscalarfield3d",
+  "origin_latitude": 41.4229999999986,
+  "azimuth_y": -14.99999999999949,
+  "field_data_foff": 4032000,
+  "x1low": -733.6697543208692,
+  "x2high": 941.6036239953879,
+  "j0": 43,
+  "grid_data_file_extension": "dat",
+  "dx3_nom": 25.0,
+  "dfile": "ak135_dUS_679d97cf9f4232f651b53036",
+  "i0": 20,
+  "k0": 0,
+  "n3": 40,
+  "x2low": -1527.2138636653722,
+  "x3low": -301.0485154644667,
+  "origin_radius": 5393.778216927553,
+  "datatype": "u8",
+  "dx1_nom": 35.0,
+  "x1high": 1389.4175526199042
+}
+This is the end of the data prep for the pwmig test suite
+Fresnel zone aperture calculation used
+lag   aperture(km)    cutoff(km)
+0  11.25  22.5
+1  18.8249  37.6497
+2  24.1286  48.2571
+3  28.4605  56.921
+4  32.2151  64.4302
+5  35.5756  71.1512
+6  38.645  77.29
+7  41.488  82.9759
+8  44.1482  88.2964
+9  46.657  93.314
+10  49.0376  98.0752
+11  51.3079  102.616
+12  53.4819  106.964
+13  55.5709  111.142
+14  57.5842  115.168
+15  59.5294  119.059
+16  61.413  122.826
+17  63.2406  126.481
+18  65.0168  130.034
+19  66.7458  133.492
+20  68.4311  136.862
+21  70.0759  140.152
+22  71.6829  143.366
+23  73.2547  146.509
+24  74.7935  149.587
+25  76.3012  152.602
+26  77.7797  155.559
+27  79.2307  158.461
+28  80.6555  161.311
+29  82.0556  164.111
+30  83.4322  166.864
+31  84.7865  169.573
+32  86.1195  172.239
+33  87.4321  174.864
+34  88.7253  177.451
+35  90  180
+36  91.2568  182.514
+37  92.4966  184.993
+38  93.72  187.44
+39  94.9276  189.855
+40  96.12  192.24
+41  97.2979  194.596
+42  98.4616  196.923
+43  99.6117  199.223
+44  100.749  201.498
+45  101.873  203.746
+46  102.985  205.97
+47  104.085  208.171
+48  105.174  210.348
+49  106.251  212.503
+50  107.318  214.636
+51  108.374  216.749
+52  109.42  218.841
+53  110.456  220.913
+54  111.483  222.966
+55  112.5  225
+56  113.508  227.016
+57  114.507  229.014
+58  115.498  230.995
+59  116.48  232.959
+60  117.453  234.907
+61  118.419  236.839
+62  119.377  238.755
+63  120.328  240.655
+64  121.271  242.541
+65  122.206  244.413
+66  123.135  246.27
+67  124.056  248.113
+68  124.971  249.942
+69  125.879  251.759
+70  126.781  253.562
+71  127.676  255.353
+72  128.565  257.131
+73  129.448  258.897
+74  130.325  260.651
+75  131.196  262.393
+76  132.062  264.124
+77  132.921  265.843
+78  133.776  267.551
+79  134.624  269.249
+80  135.468  270.936
+81  136.306  272.612
+82  137.139  274.279
+83  137.967  275.935
+84  138.791  277.581
+85  139.609  279.218
+86  140.422  280.845
+87  141.231  282.462
+88  142.035  284.071
+89  142.835  285.67
+90  143.63  287.261
+91  144.421  288.843
+92  145.208  290.416
+93  145.99  291.98
+94  146.768  293.537
+95  147.542  295.085
+96  148.312  296.625
+97  149.078  298.157
+98  149.841  299.681
+99  150.599  301.198
+pwstack_return start
+pwstack finished.  Elapsed time= 1794.7739679813385
+Incident Wave Ray Grid:  3d correction range=-9.10703e-14 to 2.04098e-13
+
+
+Working on data from this event
+{
+  "_id": {
+    "$oid": "679d97be9f4232f651b52da8"
+  },
+  "lat": -9.8149,
+  "lon": -75.6185,
+  "depth": 154.7467,
+  "time": 1577912400.0,
+  "magnitude": 9.0
+}
+Working on gridid= 0
+Time to run read_ensemble= 8.024475336074829  Time to run migrate_component= 33.84228491783142
+Time to sum this plane wave component = 5.555689096450806
+Working on gridid= 1
+Time to run read_ensemble= 7.416255474090576  Time to run migrate_component= 30.719650268554688
+Time to sum this plane wave component = 5.5989484786987305
+Working on gridid= 2
+Time to run read_ensemble= 8.187142372131348  Time to run migrate_component= 30.636842727661133
+Time to sum this plane wave component = 5.561163425445557
+Working on gridid= 3
+Time to run read_ensemble= 99.54820156097412  Time to run migrate_component= 30.565932512283325
+Time to sum this plane wave component = 5.564669370651245
+Working on gridid= 4
+Time to run read_ensemble= 78.23568272590637  Time to run migrate_component= 30.561710119247437
+Time to sum this plane wave component = 5.5820488929748535
+Working on gridid= 5
+Time to run read_ensemble= 11.091452836990356  Time to run migrate_component= 30.604360103607178
+Time to sum this plane wave component = 5.565972566604614
+Working on gridid= 6
+Time to run read_ensemble= 8.396903991699219  Time to run migrate_component= 30.56592845916748
+Time to sum this plane wave component = 5.537606954574585
+Working on gridid= 7
+Time to run read_ensemble= 7.722523212432861  Time to run migrate_component= 30.538388967514038
+Time to sum this plane wave component = 5.556250095367432
+Working on gridid= 8
+Time to run read_ensemble= 8.411490201950073  Time to run migrate_component= 30.542240858078003
+Time to sum this plane wave component = 5.5390636920928955
+Working on gridid= 9
+Time to run read_ensemble= 9.24486255645752  Time to run migrate_component= 30.580169200897217
+Time to sum this plane wave component = 5.56301736831665
+Working on gridid= 10
+Time to run read_ensemble= 8.931647300720215  Time to run migrate_component= 30.566129684448242
+Time to sum this plane wave component = 5.539937734603882
+Working on gridid= 11
+Time to run read_ensemble= 10.277485609054565  Time to run migrate_component= 30.544837474822998
+Time to sum this plane wave component = 5.56597113609314
+Working on gridid= 12
+Time to run read_ensemble= 8.806087255477905  Time to run migrate_component= 30.58239769935608
+Time to sum this plane wave component = 5.548448324203491
+Working on gridid= 13
+Time to run read_ensemble= 8.817684650421143  Time to run migrate_component= 30.65501642227173
+Time to sum this plane wave component = 5.564550161361694
+Working on gridid= 14
+Time to run read_ensemble= 8.853753328323364  Time to run migrate_component= 52.784647941589355
+Time to sum this plane wave component = 5.541495323181152
+Working on gridid= 15
+Time to run read_ensemble= 8.490446329116821  Time to run migrate_component= 30.6867778301239
+Time to sum this plane wave component = 5.571964502334595
+Working on gridid= 16
+Time to run read_ensemble= 10.620583295822144  Time to run migrate_component= 30.73454999923706
+Time to sum this plane wave component = 5.54684853553772
+Working on gridid= 17
+Time to run read_ensemble= 9.961345911026001  Time to run migrate_component= 30.59300971031189
+Time to sum this plane wave component = 5.586706161499023
+Working on gridid= 18
+Time to run read_ensemble= 8.836694478988647  Time to run migrate_component= 30.596157550811768
+Time to sum this plane wave component = 5.5485100746154785
+Working on gridid= 19
+Time to run read_ensemble= 12.238494157791138  Time to run migrate_component= 30.628044605255127
+Time to sum this plane wave component = 5.583270788192749
+Working on gridid= 20
+Time to run read_ensemble= 9.924809694290161  Time to run migrate_component= 30.636051177978516
+Time to sum this plane wave component = 5.546748161315918
+Working on gridid= 21
+Time to run read_ensemble= 10.84955620765686  Time to run migrate_component= 30.6766254901886
+Time to sum this plane wave component = 5.5651490688323975
+Working on gridid= 22
+Time to run read_ensemble= 14.220238447189331  Time to run migrate_component= 30.598103046417236
+Time to sum this plane wave component = 5.5850584506988525
+Working on gridid= 23
+Time to run read_ensemble= 16.68384099006653  Time to run migrate_component= 30.623934984207153
+Time to sum this plane wave component = 5.567283630371094
+Working on gridid= 24
+Time to run read_ensemble= 36.69680452346802  Time to run migrate_component= 30.612732648849487
+Time to sum this plane wave component = 5.54644513130188
+Working on gridid= 25
+Time to run read_ensemble= 21.565462350845337  Time to run migrate_component= 30.654242992401123
+Time to sum this plane wave component = 5.5702221393585205
+Working on gridid= 26
+Time to run read_ensemble= 7.78336501121521  Time to run migrate_component= 30.657878875732422
+Time to sum this plane wave component = 5.542365312576294
+Working on gridid= 27
+Time to run read_ensemble= 8.312051057815552  Time to run migrate_component= 30.65846538543701
+Time to sum this plane wave component = 5.62342643737793
+Working on gridid= 28
+Time to run read_ensemble= 18.11078715324402  Time to run migrate_component= 30.591545581817627
+Time to sum this plane wave component = 5.543402433395386
+Working on gridid= 29
+Time to run read_ensemble= 17.56159496307373  Time to run migrate_component= 30.561100721359253
+Time to sum this plane wave component = 5.568821907043457
+Working on gridid= 30
+Time to run read_ensemble= 8.767616510391235  Time to run migrate_component= 30.578685522079468
+Time to sum this plane wave component = 5.54145073890686
+Working on gridid= 31
+Time to run read_ensemble= 8.781680345535278  Time to run migrate_component= 30.560462713241577
+Time to sum this plane wave component = 5.553569078445435
+Working on gridid= 32
+Time to run read_ensemble= 7.947407484054565  Time to run migrate_component= 30.56913161277771
+Time to sum this plane wave component = 5.534358024597168
+Working on gridid= 33
+Time to run read_ensemble= 8.561891555786133  Time to run migrate_component= 30.62054181098938
+Time to sum this plane wave component = 5.559627056121826
+Working on gridid= 34
+Time to run read_ensemble= 10.15731143951416  Time to run migrate_component= 30.564313173294067
+Time to sum this plane wave component = 5.548537492752075
+Working on gridid= 35
+Time to run read_ensemble= 7.949548244476318  Time to run migrate_component= 33.62926268577576
+Time to sum this plane wave component = 5.556713581085205
+Working on gridid= 36
+Time to run read_ensemble= 7.132949113845825  Time to run migrate_component= 44.68023157119751
+Time to sum this plane wave component = 5.540085315704346
+Working on gridid= 37
+Time to run read_ensemble= 7.680321455001831  Time to run migrate_component= 30.58229160308838
+Time to sum this plane wave component = 5.558183193206787
+Working on gridid= 38
+Time to run read_ensemble= 7.154217958450317  Time to run migrate_component= 38.43595242500305
+Time to sum this plane wave component = 5.534522771835327
+Working on gridid= 39
+Time to run read_ensemble= 11.294606447219849  Time to run migrate_component= 30.576857328414917
+Time to sum this plane wave component = 5.560227155685425
+Working on gridid= 40
+Time to run read_ensemble= 7.88944411277771  Time to run migrate_component= 30.56558632850647
+Time to sum this plane wave component = 5.538014650344849
+Working on gridid= 41
+Time to run read_ensemble= 8.555518865585327  Time to run migrate_component= 30.552335500717163
+Time to sum this plane wave component = 5.554032802581787
+Working on gridid= 42
+Time to run read_ensemble= 8.084876537322998  Time to run migrate_component= 30.61372709274292
+Time to sum this plane wave component = 5.564013719558716
+Working on gridid= 43
+Time to run read_ensemble= 8.635389804840088  Time to run migrate_component= 30.619223833084106
+Time to sum this plane wave component = 5.567010879516602
+Working on gridid= 44
+Time to run read_ensemble= 8.215612173080444  Time to run migrate_component= 30.581568002700806
+Time to sum this plane wave component = 5.537188529968262
+Working on gridid= 45
+Time to run read_ensemble= 7.695035696029663  Time to run migrate_component= 37.78908967971802
+Time to sum this plane wave component = 5.577162504196167
+Working on gridid= 46
+Time to run read_ensemble= 8.946208000183105  Time to run migrate_component= 30.65295433998108
+Time to sum this plane wave component = 5.621058225631714
+Working on gridid= 47
+Time to run read_ensemble= 8.273187160491943  Time to run migrate_component= 36.50293207168579
+Time to sum this plane wave component = 5.58564567565918
+Working on gridid= 48
+Time to run read_ensemble= 7.5632712841033936  Time to run migrate_component= 36.34775161743164
+Time to sum this plane wave component = 5.555118799209595
+Working on gridid= 49
+Time to run read_ensemble= 7.344566583633423  Time to run migrate_component= 44.649805784225464
+Time to sum this plane wave component = 5.554704189300537
+Working on gridid= 50
+Time to run read_ensemble= 8.389381885528564  Time to run migrate_component= 30.56525707244873
+Time to sum this plane wave component = 5.546660900115967
+Working on gridid= 51
+Time to run read_ensemble= 7.155558824539185  Time to run migrate_component= 35.81342267990112
+Time to sum this plane wave component = 5.560027122497559
+Working on gridid= 52
+Time to run read_ensemble= 8.159483432769775  Time to run migrate_component= 45.89905571937561
+Time to sum this plane wave component = 5.539803981781006
+Working on gridid= 53
+Time to run read_ensemble= 8.457773685455322  Time to run migrate_component= 35.22635507583618
+Time to sum this plane wave component = 5.5600268840789795
+Working on gridid= 54
+Time to run read_ensemble= 7.822248220443726  Time to run migrate_component= 37.00420928001404
+Time to sum this plane wave component = 5.538491249084473
+Working on gridid= 55
+Time to run read_ensemble= 8.354804277420044  Time to run migrate_component= 30.531213521957397
+Time to sum this plane wave component = 5.556408882141113
+Working on gridid= 56
+Time to run read_ensemble= 8.58962607383728  Time to run migrate_component= 30.612334728240967
+Time to sum this plane wave component = 5.554392576217651
+Working on gridid= 57
+Time to run read_ensemble= 7.789581298828125  Time to run migrate_component= 30.56849694252014
+Time to sum this plane wave component = 5.566176176071167
+Working on gridid= 58
+Time to run read_ensemble= 7.904660701751709  Time to run migrate_component= 30.56995677947998
+Time to sum this plane wave component = 5.538431882858276
+Working on gridid= 59
+Time to run read_ensemble= 7.922339677810669  Time to run migrate_component= 30.533916234970093
+Time to sum this plane wave component = 5.562248945236206
+Working on gridid= 60
+Time to run read_ensemble= 18.499054431915283  Time to run migrate_component= 30.546096086502075
+Time to sum this plane wave component = 5.570500373840332
+Working on gridid= 61
+Time to run read_ensemble= 8.159863233566284  Time to run migrate_component= 30.661733865737915
+Time to sum this plane wave component = 5.585594654083252
+Working on gridid= 62
+Time to run read_ensemble= 8.160873413085938  Time to run migrate_component= 30.59383988380432
+Time to sum this plane wave component = 5.5699052810668945
+Working on gridid= 63
+Time to run read_ensemble= 8.845932245254517  Time to run migrate_component= 30.65118432044983
+Time to sum this plane wave component = 5.569472551345825
+Working on gridid= 64
+Time to run read_ensemble= 14.578614473342896  Time to run migrate_component= 30.566800117492676
+Time to sum this plane wave component = 5.546770811080933
+Working on gridid= 65
+Time to run read_ensemble= 7.2547948360443115  Time to run migrate_component= 30.568256855010986
+Time to sum this plane wave component = 5.573955297470093
+Working on gridid= 66
+Time to run read_ensemble= 8.235321044921875  Time to run migrate_component= 30.642737865447998
+Time to sum this plane wave component = 5.588472843170166
+Working on gridid= 67
+Time to run read_ensemble= 8.721617698669434  Time to run migrate_component= 30.55708885192871
+Time to sum this plane wave component = 5.559731960296631
+Working on gridid= 68
+Time to run read_ensemble= 7.325876474380493  Time to run migrate_component= 30.532991647720337
+Time to sum this plane wave component = 5.536595582962036
+Working on gridid= 69
+Time to run read_ensemble= 7.359501123428345  Time to run migrate_component= 30.533761262893677
+Time to sum this plane wave component = 5.558014631271362
+Working on gridid= 70
+Time to run read_ensemble= 15.449263572692871  Time to run migrate_component= 33.300506591796875
+Time to sum this plane wave component = 5.539019823074341
+Working on gridid= 71
+Time to run read_ensemble= 7.1200690269470215  Time to run migrate_component= 31.57964015007019
+Time to sum this plane wave component = 5.576089859008789
+Working on gridid= 72
+Time to run read_ensemble= 519.8685715198517  Time to run migrate_component= 30.65118432044983
+Time to sum this plane wave component = 5.575310468673706
+Working on gridid= 73
+Time to run read_ensemble= 59.06937646865845  Time to run migrate_component= 30.662981271743774
+Time to sum this plane wave component = 5.588049411773682
+Working on gridid= 74
+Time to run read_ensemble= 7.49284291267395  Time to run migrate_component= 48.39477610588074
+Time to sum this plane wave component = 5.539655923843384
+Working on gridid= 75
+Time to run read_ensemble= 7.6893150806427  Time to run migrate_component= 30.669397592544556
+Time to sum this plane wave component = 5.574904680252075
+Working on gridid= 76
+Time to run read_ensemble= 11.750102758407593  Time to run migrate_component= 30.612651109695435
+Time to sum this plane wave component = 5.5737388134002686
+Working on gridid= 77
+Time to run read_ensemble= 24.619394063949585  Time to run migrate_component= 30.58456254005432
+Time to sum this plane wave component = 5.569158554077148
+Working on gridid= 78
+Time to run read_ensemble= 78.631422996521  Time to run migrate_component= 30.52529001235962
+Time to sum this plane wave component = 5.541128635406494
+Working on gridid= 79
+Time to run read_ensemble= 7.224774360656738  Time to run migrate_component= 55.035757064819336
+Time to sum this plane wave component = 5.592834234237671
+Working on gridid= 80
+Time to run read_ensemble= 7.190564870834351  Time to run migrate_component= 30.665214776992798
+Time to sum this plane wave component = 5.5686116218566895
+Working on gridid= 81
+Time to run read_ensemble= 7.334261655807495  Time to run migrate_component= 65.80977964401245
+Time to sum this plane wave component = 5.561200380325317
+Working on gridid= 82
+Time to run read_ensemble= 7.241864919662476  Time to run migrate_component= 32.773619413375854
+Time to sum this plane wave component = 5.55243182182312
+Working on gridid= 83
+Time to run read_ensemble= 11.42918062210083  Time to run migrate_component= 30.552369117736816
+Time to sum this plane wave component = 5.586343050003052
+Working on gridid= 84
+Time to run read_ensemble= 22.5060875415802  Time to run migrate_component= 30.562108039855957
+Time to sum this plane wave component = 5.537621974945068
+Working on gridid= 85
+Time to run read_ensemble= 8.447636365890503  Time to run migrate_component= 30.513038635253906
+Time to sum this plane wave component = 5.558419227600098
+Working on gridid= 86
+Time to run read_ensemble= 7.660090923309326  Time to run migrate_component= 30.52627396583557
+Time to sum this plane wave component = 5.541205644607544
+Working on gridid= 87
+Time to run read_ensemble= 7.961877822875977  Time to run migrate_component= 30.612236499786377
+Time to sum this plane wave component = 5.577091217041016
+Working on gridid= 88
+Time to run read_ensemble= 7.801678419113159  Time to run migrate_component= 42.672545194625854
+Time to sum this plane wave component = 5.553233623504639
+Working on gridid= 89
+Time to run read_ensemble= 7.447330474853516  Time to run migrate_component= 30.5804705619812
+Time to sum this plane wave component = 5.590612888336182
+Working on gridid= 90
+Time to run read_ensemble= 8.559315919876099  Time to run migrate_component= 47.96116924285889
+Time to sum this plane wave component = 5.545700311660767
+Working on gridid= 91
+Time to run read_ensemble= 7.585381746292114  Time to run migrate_component= 30.600396871566772
+Time to sum this plane wave component = 5.572611093521118
+Working on gridid= 92
+Time to run read_ensemble= 7.464233160018921  Time to run migrate_component= 30.668927907943726
+Time to sum this plane wave component = 5.559839487075806
+Working on gridid= 93
+Time to run read_ensemble= 7.047800064086914  Time to run migrate_component= 33.31131362915039
+Time to sum this plane wave component = 5.558247327804565
+Working on gridid= 94
+Time to run read_ensemble= 7.76933479309082  Time to run migrate_component= 30.515180826187134
+Time to sum this plane wave component = 5.5521228313446045
+Working on gridid= 95
+Time to run read_ensemble= 7.547508239746094  Time to run migrate_component= 42.26585936546326
+Time to sum this plane wave component = 5.556847095489502
+Working on gridid= 96
+Time to run read_ensemble= 8.182997226715088  Time to run migrate_component= 30.54235076904297
+Time to sum this plane wave component = 5.5426857471466064
+Working on gridid= 97
+Time to run read_ensemble= 7.85547947883606  Time to run migrate_component= 30.578934907913208
+Time to sum this plane wave component = 5.570145845413208
+Working on gridid= 98
+Time to run read_ensemble= 7.881528615951538  Time to run migrate_component= 30.616222381591797
+Time to sum this plane wave component = 5.596757888793945
+Working on gridid= 99
+Time to run read_ensemble= 7.777926921844482  Time to run migrate_component= 30.580649375915527
+Time to sum this plane wave component = 5.581859350204468
+Working on gridid= 100
+Time to run read_ensemble= 7.226824760437012  Time to run migrate_component= 30.546250104904175
+Time to sum this plane wave component = 5.557780742645264
+Working on gridid= 101
+Time to run read_ensemble= 17.814255714416504  Time to run migrate_component= 30.52846336364746
+Time to sum this plane wave component = 5.5854332447052
+Working on gridid= 102
+Time to run read_ensemble= 12.644309997558594  Time to run migrate_component= 30.54259157180786
+Time to sum this plane wave component = 5.540972948074341
+Working on gridid= 103
+Time to run read_ensemble= 7.324053525924683  Time to run migrate_component= 30.524897575378418
+Time to sum this plane wave component = 5.556770086288452
+Working on gridid= 104
+Time to run read_ensemble= 8.4660325050354  Time to run migrate_component= 30.649845361709595
+Time to sum this plane wave component = 5.540197134017944
+Working on gridid= 105
+Time to run read_ensemble= 8.460734367370605  Time to run migrate_component= 30.83275055885315
+Time to sum this plane wave component = 5.564509153366089
+Working on gridid= 106
+Time to run read_ensemble= 16.832298278808594  Time to run migrate_component= 30.716151237487793
+Time to sum this plane wave component = 5.558663368225098
+Working on gridid= 107
+Time to run read_ensemble= 42.5909206867218  Time to run migrate_component= 30.710020303726196
+Time to sum this plane wave component = 5.576183557510376
+Working on gridid= 108
+Time to run read_ensemble= 148.73253464698792  Time to run migrate_component= 30.58291745185852
+Time to sum this plane wave component = 5.568249225616455
+Working on gridid= 109
+Time to run read_ensemble= 99.63301062583923  Time to run migrate_component= 30.56288504600525
+Time to sum this plane wave component = 5.5980143547058105
+Working on gridid= 110
+Time to run read_ensemble= 45.65052628517151  Time to run migrate_component= 30.53774404525757
+Time to sum this plane wave component = 5.542306423187256
+Working on gridid= 111
+Time to run read_ensemble= 66.40361213684082  Time to run migrate_component= 30.526994228363037
+Time to sum this plane wave component = 5.565514802932739
+Working on gridid= 112
+Time to run read_ensemble= 11.037506341934204  Time to run migrate_component= 30.601444482803345
+Time to sum this plane wave component = 5.551760911941528
+Working on gridid= 113
+Time to run read_ensemble= 7.905095338821411  Time to run migrate_component= 30.57636022567749
+Time to sum this plane wave component = 5.57770562171936
+Working on gridid= 114
+Time to run read_ensemble= 34.62911796569824  Time to run migrate_component= 30.718769073486328
+Time to sum this plane wave component = 5.607711553573608
+Working on gridid= 115
+Time to run read_ensemble= 7.2484824657440186  Time to run migrate_component= 30.566956996917725
+Time to sum this plane wave component = 5.58199143409729
+Working on gridid= 116
+Time to run read_ensemble= 6.590264320373535  Time to run migrate_component= 33.12005376815796
+Time to sum this plane wave component = 5.554407596588135
+Working on gridid= 117
+Time to run read_ensemble= 8.134314775466919  Time to run migrate_component= 30.61090588569641
+Time to sum this plane wave component = 5.613116264343262
+Working on gridid= 118
+Time to run read_ensemble= 7.230328321456909  Time to run migrate_component= 30.75818109512329
+Time to sum this plane wave component = 5.552225828170776
+Working on gridid= 119
+Time to run read_ensemble= 6.9245219230651855  Time to run migrate_component= 30.60442018508911
+Time to sum this plane wave component = 5.574330568313599
+Working on gridid= 120
+Time to run read_ensemble= 6.97273063659668  Time to run migrate_component= 31.264384269714355
+Time to sum this plane wave component = 5.5575361251831055
+pwmig test finished:  elapsed time= 7030.936734199524
+Saving output with dir= /test/imagevolumes  and dfile= test_8threads.dat
+Contents of doc saved to GCLfielddata collection
+_id 679dba4e82c948257c3067ba
+azimuth_y -14.999999999999744
+byte_order little_endian
+datatype u8
+dfile test_8threads.dat
+dir /test/imagevolumes
+dx1_nom 35.0
+dx2_nom 35.0
+dx3_nom 2.0
+field_data_file test_8threads.dat
+field_data_file_extension dat
+field_data_foff 685440000
+grid_data_file test_8threads.dat
+grid_data_file_extension dat
+grid_data_foff 645120000
+i0 20
+j0 43
+k0 0
+n1 60
+n2 70
+n3 400
+name taimage
+nv 5
+object_type pwmig::gclgrid::GCLvectorfield3d
+origin_latitude 41.422999999999305
+origin_longitude -117.44969999999802
+origin_radius 5570.778216927553
+x1high 1389.4175526199042
+x1low -733.669754320869
+x2high 941.6036239953876
+x2low -1527.2138636653726
+x3high 833.0164008909555
+x3low -309.9048225804503
+Done with pwmig.py

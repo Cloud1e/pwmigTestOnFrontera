@@ -8,3 +8,4 @@ containers/*.sif
 pwmig_work/simdata
 pwmig_work/imagevolumes/
 pwmig_work/pf
+pwmig_work/paraview/taimage.vts
