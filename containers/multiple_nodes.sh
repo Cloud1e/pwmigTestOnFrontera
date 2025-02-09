@@ -1,8 +1,8 @@
 #!/bin/bash
 #
 #SBATCH --job-name=pwmig_test_multi
-#SBATCH --output=/scratch1/10208/chenboyin/frontera/out/pwmig_test_multi_%j.out
-#SBATCH --error=/scratch1/10208/chenboyin/frontera/err/pwmig_test_multi_%j.err
+#SBATCH --output=/tmp/chenboyin/pwmigTestOnFrontera/frontera/out/pwmig_test_multi_%j.out
+#SBATCH --error=/tmp/chenboyin/pwmigTestOnFrontera/frontera/err/pwmig_test_multi_%j.err
 #SBATCH --time=3:00:00
 #SBATCH --nodes=3                   
 #SBATCH --ntasks-per-node=1         
@@ -10,23 +10,23 @@
 module load tacc-apptainer
 pwd
 date
-# rm -rf $SCRATCH/mongodb/data
+# rm -rf /tmp/chenboyin/pwmigTestOnFrontera/mongodb/data
 
-# mkdir -p $SCRATCH/mongodb/data
-# mkdir -p $SCRATCH/mongodb/log
+# mkdir -p /tmp/chenboyin/pwmigTestOnFrontera/mongodb/data
+# mkdir -p /tmp/chenboyin/pwmigTestOnFrontera/mongodb/log
 
 #SECTION 3:  Define some basic control variables for this shell
 # this sets the working directory
 # SCRATCH is an environment variable defined for all jobs on stempede2
-WORK_DIR=$SCRATCH/pwmig_work
+WORK_DIR=/tmp/chenboyin/pwmigTestOnFrontera/pwmig_work
 # This defines the path to the docker container file.
 # like SCRATCH WORK2 is an environment variable defining a file system
 # on stampede2
-PWMIG_CONTAINER=$SCRATCH/containers/parallel_pwmig_latest.sif
-MSPASS_CONTAINER=$SCRATCH/containers/mspass_latest.sif
+PWMIG_CONTAINER=/tmp/chenboyin/pwmigTestOnFrontera/containers/parallel_pwmig_latest.sif
+MSPASS_CONTAINER=/tmp/chenboyin/pwmigTestOnFrontera/containers/mspass_latest.sif
 # specify the location where user wants to store the data
 # should be in either tmp or scratch
-DB_PATH=$SCRATCH/mongodb
+DB_PATH=/tmp/chenboyin/pwmigTestOnFrontera/mongodb
 # the base for all hostname addresses
 HOSTNAME_BASE='frontera.tacc.utexas.edu'
 # Sets whether to use sharding or not (here sharding is turned on)
@@ -164,7 +164,7 @@ else
     APPTAINERENV_MSPASS_DB_DIR=$DB_PATH \
     APPTAINERENV_MSPASS_WORK_DIR=$WORK_DIR \
     APPTAINERENV_MSPASS_ROLE=db $APP_COM &
-    # APPTAINERENV_MSPASS_ROLE=db apptainer instance start --bind $SCRATCH/mongodb/data:/data/db $SCRATCH/containers/mongo_4.4.sif mongodb_instance && apptainer exec instance://mongodb_instance mongod --bind_ip_all --fork --logpath $SCRATCH/mongodb/log/mongod.log &
+    # APPTAINERENV_MSPASS_ROLE=db apptainer instance start --bind /tmp/chenboyin/pwmigTestOnFrontera/mongodb/data:/data/db /tmp/chenboyin/pwmigTestOnFrontera/containers/mongo_4.4.sif mongodb_instance && apptainer exec instance://mongodb_instance mongod --bind_ip_all --fork --logpath /tmp/chenboyin/pwmigTestOnFrontera/mongodb/log/mongod.log &
     
     # ensure enough time for db instance to finish
     sleep 10
@@ -177,7 +177,7 @@ else
     APPTAINERENV_MSPASS_SCHEDULER_ADDRESS=$NODE_HOSTNAME \
     APPTAINERENV_MSPASS_DB_ADDRESS=$NODE_HOSTNAME \
     APPTAINERENV_MSPASS_SLEEP_TIME=$SLEEP_TIME \
-    APPTAINERENV_MSPASS_ROLE=frontend apptainer exec --bind $SCRATCH/pwmig_work:/test $PWMIG_CONTAINER bash -c "
+    APPTAINERENV_MSPASS_ROLE=frontend apptainer exec --bind /tmp/chenboyin/pwmigTestOnFrontera/pwmig_work:/test $PWMIG_CONTAINER bash -c "
         cd /test
         python test.py -cs $NODE_HOSTNAME
         python pwmig_testsuite_dataprep.py -cs $NODE_HOSTNAME
