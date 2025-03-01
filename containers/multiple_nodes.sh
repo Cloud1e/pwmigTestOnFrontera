@@ -3,17 +3,18 @@
 #SBATCH --job-name=pwmig_test_multi
 #SBATCH --output=/scratch1/10208/chenboyin/frontera/out/pwmig_test_multi_%j.out
 #SBATCH --error=/scratch1/10208/chenboyin/frontera/err/pwmig_test_multi_%j.err
-#SBATCH --time=3:00:00
-#SBATCH --nodes=3                   
+#SBATCH --time=0:30:00
+#SBATCH --nodes=2                   
 #SBATCH --ntasks-per-node=1         
-#SBATCH -p normal
+#SBATCH -p development
 module load tacc-apptainer
+# rm parallel_pwmig_test.sif && apptainer build parallel_pwmig_test.sif docker://cloud1e/parallel_pwmig:test
 pwd
 date
-# rm -rf $SCRATCH/mongodb/data
+rm -rf $SCRATCH/mongodb
 
-# mkdir -p $SCRATCH/mongodb/data
-# mkdir -p $SCRATCH/mongodb/log
+mkdir -p $SCRATCH/mongodb/data
+mkdir -p $SCRATCH/mongodb/log
 
 #SECTION 3:  Define some basic control variables for this shell
 # this sets the working directory
@@ -22,7 +23,8 @@ WORK_DIR=$SCRATCH/pwmig_work
 # This defines the path to the docker container file.
 # like SCRATCH WORK2 is an environment variable defining a file system
 # on stampede2
-PWMIG_CONTAINER=$SCRATCH/containers/parallel_pwmig_latest.sif
+# PWMIG_CONTAINER=$SCRATCH/containers/parallel_pwmig_latest.sif
+PWMIG_CONTAINER=$SCRATCH/containers/parallel_pwmig_test.sif
 MSPASS_CONTAINER=$SCRATCH/containers/mspass_latest.sif
 # specify the location where user wants to store the data
 # should be in either tmp or scratch
@@ -82,7 +84,7 @@ echo $WORKER_LIST
 # start worker container in each worker node
 APPTAINERENV_MSPASS_WORK_DIR=$WORK_DIR \
 APPTAINERENV_MSPASS_SCHEDULER_ADDRESS=$NODE_HOSTNAME \
-APPTAINERENV_MSPASS_WORKER_ARG="—nworkers 56 —nthreads=1" \
+APPTAINERENV_MSPASS_WORKER_ARG="--nworkers=56 --nthreads=1" \
 APPTAINERENV_MSPASS_ROLE=worker \
 mpiexec.hydra -n $((SLURM_NNODES-1)) -ppn 1 -hosts $WORKER_LIST $APP_COM &
 
@@ -183,7 +185,7 @@ else
         python pwmig_testsuite_dataprep.py -cs $NODE_HOSTNAME
         python pwstack.py -cs $NODE_HOSTNAME
         python pwmig.py -cs $NODE_HOSTNAME
-        # python convert_gcl_to_vtk.py -cs $NODE_HOSTNAME
+        python convert_gcl_to_vtk.py -cs $NODE_HOSTNAME
     "
         # APPTAINERENV_MSPASS_ROLE=frontend $APP_COM 
     else
