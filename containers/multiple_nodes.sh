@@ -3,18 +3,23 @@
 #SBATCH --job-name=pwmig_test_multi
 #SBATCH --output=/scratch1/10208/chenboyin/frontera/out/pwmig_test_multi_%j.out
 #SBATCH --error=/scratch1/10208/chenboyin/frontera/err/pwmig_test_multi_%j.err
-#SBATCH --time=0:30:00
+#SBATCH --time=00:50:00
 #SBATCH --nodes=2                   
 #SBATCH --ntasks-per-node=1         
 #SBATCH -p development
 module load tacc-apptainer
-# rm parallel_pwmig_test.sif && apptainer build parallel_pwmig_test.sif docker://cloud1e/parallel_pwmig:test
+
+
+rm parallel_pwmig_test.sif 
+apptainer build parallel_pwmig_test.sif docker://cloud1e/parallel_pwmig:test
 pwd
 date
-rm -rf $SCRATCH/mongodb
 
+rm -rf $SCRATCH/mongodb
+rm -rf $SCRATCH/pwmig_work/logs
 mkdir -p $SCRATCH/mongodb/data
 mkdir -p $SCRATCH/mongodb/log
+rm $SCRATCH/pwmig_work/paraview/taimage.vts
 
 #SECTION 3:  Define some basic control variables for this shell
 # this sets the working directory

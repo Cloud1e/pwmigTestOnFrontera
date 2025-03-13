@@ -39,7 +39,6 @@ def main():
     outdfile="test_8threads.dat"
     dbclient = DBClient(MONGO_URI)
     db = Database(dbclient,'pwmigtest')
-    client = Client(n_workers=50, threads_per_worker=1)
 
     pffile = 'pwmig.pf'
     t0=time.time()
