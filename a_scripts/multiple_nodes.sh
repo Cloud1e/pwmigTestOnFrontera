@@ -8,10 +8,9 @@
 #SBATCH --ntasks-per-node=1         
 #SBATCH -p development
 module load tacc-apptainer
-
-
-rm parallel_pwmig_test.sif 
-apptainer build parallel_pwmig_test.sif docker://cloud1e/parallel_pwmig:test
+SCHEDULER="spark"
+# rm $SCRATCH/containers/parallel_pwmig_test.sif 
+# apptainer build $SCRATCH/containers/parallel_pwmig_test.sif docker://cloud1e/parallel_pwmig:test
 pwd
 date
 
@@ -78,6 +77,7 @@ cd $WORK_DIR
 
 # start a distributed scheduler container in the primary node
 APPTAINERENV_MSPASS_WORK_DIR=$WORK_DIR \
+APPTAINERENV_MSPASS_SCHEDULER=$SCHEDULER \
 APPTAINERENV_MSPASS_ROLE=scheduler $APP_COM &
 
 # get the all the hostnames of worker nodes
@@ -89,7 +89,8 @@ echo $WORKER_LIST
 # start worker container in each worker node
 APPTAINERENV_MSPASS_WORK_DIR=$WORK_DIR \
 APPTAINERENV_MSPASS_SCHEDULER_ADDRESS=$NODE_HOSTNAME \
-APPTAINERENV_MSPASS_WORKER_ARG="--nworkers=56 --nthreads=1" \
+APPTAINERENV_MSPASS_WORKER_ARG="--nworkers=5 --nthreads=1" \
+APPTAINERENV_MSPASS_SCHEDULER=$SCHEDULER \
 APPTAINERENV_MSPASS_ROLE=worker \
 mpiexec.hydra -n $((SLURM_NNODES-1)) -ppn 1 -hosts $WORKER_LIST $APP_COM &
 
@@ -170,6 +171,7 @@ else
     # start a db container in the primary node
     APPTAINERENV_MSPASS_DB_DIR=$DB_PATH \
     APPTAINERENV_MSPASS_WORK_DIR=$WORK_DIR \
+    APPTAINERENV_MSPASS_SCHEDULER=$SCHEDULER \
     APPTAINERENV_MSPASS_ROLE=db $APP_COM &
     # APPTAINERENV_MSPASS_ROLE=db apptainer instance start --bind $SCRATCH/mongodb/data:/data/db $SCRATCH/containers/mongo_4.4.sif mongodb_instance && apptainer exec instance://mongodb_instance mongod --bind_ip_all --fork --logpath $SCRATCH/mongodb/log/mongod.log &
     
@@ -184,6 +186,7 @@ else
     APPTAINERENV_MSPASS_SCHEDULER_ADDRESS=$NODE_HOSTNAME \
     APPTAINERENV_MSPASS_DB_ADDRESS=$NODE_HOSTNAME \
     APPTAINERENV_MSPASS_SLEEP_TIME=$SLEEP_TIME \
+    APPTAINERENV_MSPASS_SCHEDULER=$SCHEDULER \
     APPTAINERENV_MSPASS_ROLE=frontend apptainer exec --bind $SCRATCH/pwmig_work:/test $PWMIG_CONTAINER bash -c "
         cd /test
         python test.py -cs $NODE_HOSTNAME

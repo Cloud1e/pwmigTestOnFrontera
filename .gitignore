@@ -4,11 +4,11 @@ mongodb/
 pwmig_work/__pycache__
 pwmig_work/logs
 pwmig_work/work
-containers/*.sif
+containers/
 pwmig_work/simdata
 pwmig_work/imagevolumes/
 pwmig_work/pf
 pwmig_work/paraview/taimage.vts
 pwmig_work/remora_reports
 pwmig_work/dask_reports
-frontera/
+job_logs/
