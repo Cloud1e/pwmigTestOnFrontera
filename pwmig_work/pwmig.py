@@ -19,6 +19,8 @@ import time
 import dask
 from pwmigpy.db.database import GCLdbsave
 from dask.distributed import Client
+import os
+from mspasspy.client import Client
 
 def parse_args():
     parser = argparse.ArgumentParser(description='PWMig test suite setup')
@@ -37,7 +39,8 @@ def main():
     run_commands(commands)
     outdir="/test/imagevolumes"
     outdfile="test_8threads.dat"
-    dbclient = DBClient(MONGO_URI)
+    client = Client()
+    dbclient = client.get_database_client()
     db = Database(dbclient,'pwmigtest')
 
     pffile = 'pwmig.pf'

@@ -3,21 +3,21 @@
 #SBATCH --job-name=dask
 #SBATCH --output=/scratch1/10208/chenboyin/job_logs/dask/out/pwmig_test_dask_%j.out
 #SBATCH --error=/scratch1/10208/chenboyin/job_logs/dask/err/pwmig_test_dask_%j.err
-#SBATCH --time=00:30:00
-#SBATCH --nodes=2                   
+#SBATCH --time=02:00:00
+#SBATCH --nodes=2                  
 #SBATCH --ntasks-per-node=1         
 #SBATCH -p development
 module load tacc-apptainer
 
-# rm $SCRATCH/containers/parallel_pwmig_test_dask.sif 
-# apptainer build $SCRATCH/containers/parallel_pwr awmig_test_dask.sif docker://cloud1e/parallel_pwmig:dask
+rm $SCRATCH/containers/parallel_pwmig_test_dask.sif 
+apptainer build $SCRATCH/containers/parallel_pwmig_test_dask.sif docker://cloud1e/parallel_pwmig:dask
 pwd
 date
 
-rm -rf $SCRATCH/mongodb
+rm -rf $SCRATCH/pwmig_work/mongodb
 rm -rf $SCRATCH/pwmig_work/logs
-mkdir -p $SCRATCH/mongodb/data
-mkdir -p $SCRATCH/mongodb/log
+mkdir -p $SCRATCH/pwmig_work/mongodb/data
+mkdir -p $SCRATCH/pwmig_work/mongodb/log
 rm $SCRATCH/pwmig_work/paraview/taimage.vts
 
 #SECTION 3:  Define some basic control variables for this shell
@@ -32,7 +32,7 @@ PWMIG_CONTAINER=$SCRATCH/containers/parallel_pwmig_test_dask.sif
 MSPASS_CONTAINER=$SCRATCH/containers/mspass_latest.sif
 # specify the location where user wants to store the data
 # should be in either tmp or scratch
-DB_PATH=$SCRATCH/mongodb
+DB_PATH=$SCRATCH/pwmig_work/mongodb
 # the base for all hostname addresses
 HOSTNAME_BASE='frontera.tacc.utexas.edu'
 # Sets whether to use sharding or not (here sharding is turned on)
@@ -48,8 +48,9 @@ SHARD_COLLECTIONS=(
 # container.  stampede2 uses a package called singularity to launch
 # each container instances
 APP_COM="apptainer run ${PWMIG_CONTAINER}"
-# APP_COM="apptainer run ${MSPASS_CONTAINER}"
-
+# APP_COM="apptainer run ${MSPASS_CONTAINER}"f
+PFPATH="/test/pf"
+SCHEDULER="dask"
 
 # Section 4:  Set up some necessary communication channels
 # obtain the hostname of the node, and generate a random port number
@@ -77,6 +78,7 @@ cd $WORK_DIR
 
 # start a distributed scheduler container in the primary node
 APPTAINERENV_MSPASS_WORK_DIR=$WORK_DIR \
+APPTAINERENV_MSPASS_SCHEDULER=$SCHEDULER \
 APPTAINERENV_MSPASS_ROLE=scheduler $APP_COM &
 
 # get the all the hostnames of worker nodes
@@ -87,8 +89,9 @@ echo $WORKER_LIST
 
 # start worker container in each worker node
 APPTAINERENV_MSPASS_WORK_DIR=$WORK_DIR \
+APPTAINERENV_MSPASS_SCHEDULER=$SCHEDULER \
 APPTAINERENV_MSPASS_SCHEDULER_ADDRESS=$NODE_HOSTNAME \
-APPTAINERENV_MSPASS_WORKER_ARG="--nworkers=56 --nthreads=1" \
+APPTAINERENV_MSPASS_WORKER_ARG="--nworkers=50 --nthreads=1" \
 APPTAINERENV_MSPASS_ROLE=worker \
 mpiexec.hydra -n $((SLURM_NNODES-1)) -ppn 1 -hosts $WORKER_LIST $APP_COM &
 
@@ -168,6 +171,7 @@ else
     echo "Using Single node MongoDB"
     # start a db container in the primary node
     APPTAINERENV_MSPASS_DB_DIR=$DB_PATH \
+    APPTAINERENV_MSPASS_SCHEDULER=$SCHEDULER \
     APPTAINERENV_MSPASS_WORK_DIR=$WORK_DIR \
     APPTAINERENV_MSPASS_ROLE=db $APP_COM &
     # APPTAINERENV_MSPASS_ROLE=db apptainer instance start --bind $SCRATCH/mongodb/data:/data/db $SCRATCH/containers/mongo_4.4.sif mongodb_instance && apptainer exec instance://mongodb_instance mongod --bind_ip_all --fork --logpath $SCRATCH/mongodb/log/mongod.log &
@@ -180,16 +184,19 @@ else
     # submitted with a "-b notebook.ipynb"
     if [ $# -eq 0 ]; then
     APPTAINERENV_MSPASS_WORK_DIR=$WORK_DIR \
+    APPTAINERENV_MSPASS_SCHEDULER=$SCHEDULER \
     APPTAINERENV_MSPASS_SCHEDULER_ADDRESS=$NODE_HOSTNAME \
     APPTAINERENV_MSPASS_DB_ADDRESS=$NODE_HOSTNAME \
     APPTAINERENV_MSPASS_SLEEP_TIME=$SLEEP_TIME \
+    APPTAINERENV_MSPASS_DB_DIR=$DB_PATH \
+    APPTAINERENV_PFPATH=$PFPATH\
     APPTAINERENV_MSPASS_ROLE=frontend apptainer exec --bind $SCRATCH/pwmig_work:/test $PWMIG_CONTAINER bash -c "
         cd /test
-        python test.py -cs $NODE_HOSTNAME
-        python pwmig_testsuite_dataprep.py -cs $NODE_HOSTNAME
-        python pwstack.py -cs $NODE_HOSTNAME
-        python pwmig.py -cs $NODE_HOSTNAME
-        python convert_gcl_to_vtk.py -cs $NODE_HOSTNAME
+        python test.py
+        python pwmig_testsuite_dataprep.py 
+        python pwstack.py 
+        python pwmig.py 
+        python convert_gcl_to_vtk.py 
     "
         # APPTAINERENV_MSPASS_ROLE=frontend $APP_COM 
     else

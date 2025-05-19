@@ -21,12 +21,13 @@ pwmig-project1dmod pwmigtest ak135 ak135S -field ak135_S -mt Svelocity -v -cs mo
 # 
 # We confirm in the next box this worked and stored the index to the gclgrid files in the default collection gclfielddata:
 
-# In[2]:
 import argparse
 from run_commands import run_commands
 from mspasspy.db.database import Database
 from mspasspy.db.client import DBClient
 from bson import json_util
+import os
+from mspasspy.client import Client
     
 # MONGO_URI = "mongodb://localhost:27017"
 # commands = [
@@ -39,6 +40,8 @@ from bson import json_util
 #     "pwmig-project1dmod pwmigtest ak135 ak135S -field ak135_S -mt Svelocity -v -cs " + MONGO_URI,
 #     "cd /test",
 # ]
+
+
 def parse_args():
     parser = argparse.ArgumentParser(description='PWMig test suite setup')
     parser.add_argument('-cs', '--connection-string', 
@@ -53,15 +56,17 @@ commands = [
     "rm -rf /test/pf/GCLgrids/*",
     "cd /test/pf",
     "pwd",
-    "pwmig-makegclgrid pwmigtest -pf makegclgrid_taimage.pf -cs " + MONGO_URI,
-    "pwmig-makegclgrid pwmigtest -pf makegclgrid_ak135.pf -cs " + MONGO_URI ,
-    "pwmig-project1dmod pwmigtest ak135 ak135P -field ak135_P -mt Pvelocity -v -cs " + MONGO_URI,
-    "pwmig-project1dmod pwmigtest ak135 ak135S -field ak135_S -mt Svelocity -v -cs " + MONGO_URI,
+    "pwmig-makegclgrid pwmigtest -pf makegclgrid_taimage.pf",
+    "pwmig-makegclgrid pwmigtest -pf makegclgrid_ak135.pf" ,
+    "pwmig-project1dmod pwmigtest ak135 ak135P -field ak135_P -mt Pvelocity -v",
+    "pwmig-project1dmod pwmigtest ak135 ak135S -field ak135_S -mt Svelocity -v",
     "cd /test",
 ]
 # commands = ["sh /test/init.sh"]
-print("MONGO_URI: ", MONGO_URI)
-dbclient = DBClient(MONGO_URI)
+# print("MONGO_URI: ", MONGO_URI)
+
+client = Client()
+dbclient = client.get_database_client()
 dbclient.drop_database('pwmigtest')
 print("Database pwmigtest has been dropped.")
 db = Database(dbclient,'pwmigtest')
@@ -389,7 +394,7 @@ print("This is the end of the data prep for the pwmig test suite")
 
 # So, the errors in the blocks above are indeed harmless.  The above output is what I expect.
 
-# In[ ]:
+
 
 
 

@@ -4,6 +4,7 @@ mongodb/
 pwmig_work/__pycache__
 pwmig_work/logs
 pwmig_work/work
+pwmig_work/db
 containers/
 pwmig_work/simdata
 pwmig_work/imagevolumes/

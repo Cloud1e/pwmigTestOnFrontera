@@ -15,30 +15,26 @@ from  mspasspy.ccore.utility import AntelopePf
 # dask version
 from pwmigpy.pwmig.pwstack import pwstack
 import time
-
+import os
 import dask
 import argparse
+from mspasspy.client import Client
 
 
 # This one is ran to completetion without any issues.
 #dask.config.set(scheduler='processes',num_workers=8) 
 # This version dies with pickle errors
 #dask.config.set(scheduler='processes') 
-def parse_args():
-    parser = argparse.ArgumentParser(description='PWMig test suite setup')
-    parser.add_argument('-cs', '--connection-string', 
-                       default='mongodb://localhost:27017',
-                       help='MongoDB connection string (default: mongodb://localhost:27017)')
-    return parser.parse_args()
 
-args = parse_args()
-MONGO_URI = args.connection_string    
 def main():
-
-    dbclient = DBClient(MONGO_URI)
+    print("start running pwstack.py")
+    client = Client()
+    dbclient = client.get_database_client()
     db = Database(dbclient,'pwmigtest')
     pffile = 'pwstack.pf'
+    print('AntelopePf start')
     pf = AntelopePf(pffile)
+    print('AntelopePf finished')
     t0=time.time()
     print("pwstack_return start")
     pwstack_return = pwstack(db,pf,slowness_grid_tag='Slowness_Grid_Definition',

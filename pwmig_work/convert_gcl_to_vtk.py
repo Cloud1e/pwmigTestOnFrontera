@@ -22,7 +22,7 @@ OUTPUT_DIR = "/test/paraview"
 VTK_FILE_NAME = "taimage.vts"  
 
 
-def convert_gcl_to_vtk(db_uri, collection_name, query_name, output_dir, vtk_file_name):
+def convert_gcl_to_vtk(collection_name, query_name, output_dir, vtk_file_name):
     """
     Converts a GCLgrid object stored in MongoDB to a VTK file for visualization in Paraview.
     
@@ -33,7 +33,7 @@ def convert_gcl_to_vtk(db_uri, collection_name, query_name, output_dir, vtk_file
     :param vtk_file_name: Base name for the output VTK file (without extension).
     """
     # Step 1: Connect to MongoDB
-    client = DBClient(db_uri)
+    client = DBClient()
     db = Database(client, 'pwmigtest')  # Replace 'pwmigtest' with your database name.
     collection = db[collection_name]
 
@@ -74,4 +74,4 @@ def convert_gcl_to_vtk(db_uri, collection_name, query_name, output_dir, vtk_file
     
     print(f"Conversion complete. VTK file saved at: {vtk_file_path}")
 
-convert_gcl_to_vtk(MONGO_URI, COLLECTION_NAME, QUERY_NAME, OUTPUT_DIR, VTK_FILE_NAME)
+convert_gcl_to_vtk(COLLECTION_NAME, QUERY_NAME, OUTPUT_DIR, VTK_FILE_NAME)
